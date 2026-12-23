@@ -1,0 +1,241 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1b1006;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Spielfeld des Jump-and-Run, mittig über dem Hintergrund */
+#wache-canvas,
+#glaeser-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid #4a2a0e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+/* Pergament-Textbox mit doppeltem Holzrahmen */
+#dialog {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  width: min(90%, 800px);
+  box-sizing: border-box;
+  padding: 24px 30px;
+  color: #2e1a08;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 244, 214, 0.9) 0%, rgba(222, 188, 122, 0.95) 70%, rgba(170, 120, 60, 1) 100%);
+  border: 6px double #4a2a0e;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 25px rgba(90, 50, 10, 0.55),
+    0 0 0 3px #8a6a2a,
+    0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+#text {
+  margin: 0 0 18px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+#text::first-letter {
+  font-size: 2.4em;
+  font-weight: bold;
+  color: #7a1c10;
+  float: left;
+  line-height: 0.9;
+  padding-right: 6px;
+}
+
+#options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Button wie eine Holztafel mit Eisenrand und Goldschrift */
+.option {
+  min-width: 200px;
+  padding: 10px 28px;
+  color: #f3d98a;
+  font: inherit;
+  font-variant: small-caps;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 2px #000;
+  background: linear-gradient(#6b4220, #3e2411);
+  border: 3px solid #1d1d1d;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px #b8902f,
+    inset 0 0 10px rgba(0, 0, 0, 0.6),
+    0 3px 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.option:hover,
+.option:focus-visible {
+  color: #fff3c4;
+  background: linear-gradient(#8a5a2e, #53301a);
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px #e6c050,
+    inset 0 0 10px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(230, 190, 80, 0.8);
+}
+
+.option:active {
+  transform: translateY(2px);
+}
+
+/* Überspringen-Button unten rechts während eines Jump-and-Run */
+.option.skip-button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  min-width: 0;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+
+/* Duell: Overlay mit rotem Licht und Zähler */
+#duell-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(10, 4, 0, 0.7);
+  color: #f3d98a;
+  text-shadow: 0 2px 2px #000;
+  text-align: center;
+}
+
+.duell-light {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 6px solid #3e2411;
+  background: radial-gradient(circle at 35% 35%, #ff8a7a, #d31a0a 60%, #7a0a02);
+  box-shadow: 0 0 50px 12px rgba(255, 40, 20, 0.7);
+}
+
+.duell-light.off {
+  background: #000;
+  box-shadow: none;
+}
+
+.duell-counter {
+  min-height: 1.2em;
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.duell-message {
+  min-height: 1.5em;
+  font-size: 1.6rem;
+}
+
+.duell-score {
+  font-size: 1.4rem;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+.duell-hint {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* Duell: Overlay mit rotem Licht und Zähler */
+#duell-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(10, 4, 0, 0.7);
+  color: #f3d98a;
+  text-shadow: 0 2px 2px #000;
+  text-align: center;
+}
+
+.duell-light {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 6px solid #3e2411;
+  background: radial-gradient(circle at 35% 35%, #ff8a7a, #d31a0a 60%, #7a0a02);
+  box-shadow: 0 0 50px 12px rgba(255, 40, 20, 0.7);
+}
+
+.duell-light.off {
+  background: #000;
+  box-shadow: none;
+}
+
+.duell-counter {
+  min-height: 1.2em;
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.duell-message {
+  min-height: 1.5em;
+  font-size: 1.6rem;
+}
+
+.duell-score {
+  font-size: 1.4rem;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+.duell-hint {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* Titelbild: Überschrift und Start-Button direkt auf dem Bild, ohne Pergament */
+#dialog.title-screen {
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  padding: 0;
+  bottom: 8%;
+}
+
+#dialog.title-screen #text {
+  margin-bottom: 24px;
+  color: #f3d98a;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: bold;
+  line-height: 1.15;
+  text-shadow: 0 3px 4px #000, 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+#dialog.title-screen #text::first-letter {
+  float: none;
+  font-size: inherit;
+  color: inherit;
+  padding: 0;
+}
