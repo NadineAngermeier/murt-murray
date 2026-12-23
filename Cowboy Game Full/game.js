@@ -8,7 +8,7 @@ const scenes = {
     options: [{ label: "Start", next: "start" }],
   },
   start: {
-    background: "assets/LeereHütte.png",
+    background: "assets/LeereHuette.png",
     text:
       "Du bist Murt Murray, ein stadtbekannter Cowboy mit einem murrigen Aussehen " +
       "aber einem weichen Kern. Du wachst eines Morgens auf und wie jeden Morgen " +
@@ -17,7 +17,7 @@ const scenes = {
     options: [{ label: "Weiter", next: "weiter" }],
   },
   weiter: {
-    background: "assets/LeereHütte.png",
+    background: "assets/LeereHuette.png",
     text:
       "Du suchst die ganze Hütte ab. Gestern hattest du ihn noch! Wie jede Nacht " +
       "gehst du mit dem Revolver neben deinem Kissen schlafen. Die Tür steht offen, " +
@@ -25,7 +25,7 @@ const scenes = {
     options: [{ label: "Weiter", next: "sheriff" }],
   },
   sheriff: {
-    background: "assets/LeereHütte.png",
+    background: "assets/LeereHuette.png",
     text:
       "Es gibt nur eine sinnvolle Lösung: Du musst den Sheriff um Hilfe bitten. " +
       "Zum Glück ist dein Notfall-Revolver noch in seinem Versteck zwischen den " +
