@@ -154,12 +154,22 @@ const scenes = {
     background: "assets/Wirtin.PNG",
     text:
       "\"Danke dir. Als ich dir beim Laufen zugesehen habe, ist mir gerade etwas " +
-      "eingefallen. Mir hat ein Vögelchen gezwitschert, dass heute um Mitternacht in der " +
-      "alten Lagerhalle ein Markt mit besonderen Objekten stattfinden soll. Ich bin " +
-      "natürlich nur an seltenen Spirituosen interessiert\", sagt sie mit einem " +
-      "Seitenblick zu Sabby. \"Aber goldene Revolver würden dort ein Vermögen bringen.\" " +
-      "Du und Sabby beschließen, am Abend den Markt zu besuchen.",
-    options: [{ label: "Weiter", next: "nacht" }],
+      "eingefallen. Ich habe vorhin eine geheime Nachricht erhalten, die für euch auch " +
+      "interessant sein könnte. Den Zettel habe ich bereits zerschnitten, aber hier.\" " +
+      "Sie übergibt euch den Zettel.",
+    options: [{ label: "Weiter", next: "zettel" }],
+  },
+  zettel: {
+    background: "assets/Wirtin.PNG",
+    text:
+      "Fügt die Stücke wieder zusammen. Wählt ein Stück aus und positioniert es an der " +
+      "richtigen Stelle.",
+    options: [
+      {
+        label: "Starte das Spiel",
+        run: () => startZettelPuzzle(() => showScene("nacht")),
+      },
+    ],
   },
   nacht: {
     background: "assets/Nacht.png",
