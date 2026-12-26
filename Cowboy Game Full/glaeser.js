@@ -13,9 +13,9 @@ const GLAESER_EMPTY = [
 ];
 const GLAESER_FULL = [{ c: 2, r: 3 }, { c: 5, r: 3 }, { c: 9, r: 6 }, { c: 4, r: 5 }];
 const GLAESER_RESTART_MS = 1000;
-const GLAESER_START_STEP_MS = 450; // Zeit pro Feld am Anfang
-const GLAESER_SPEEDUP_MS = 30; // so viel schneller pro eingesammeltem Glas
-const GLAESER_MIN_STEP_MS = 120;
+const GLAESER_START_STEP_MS = 600; // Zeit pro Feld am Anfang
+const GLAESER_SPEEDUP_MS = 35; // so viel schneller pro eingesammeltem Glas
+const GLAESER_MIN_STEP_MS = 150;
 const GLAESER_GUEST_COLORS = ["#a82a1c", "#3a7a3a", "#7a3a8a", "#c27a1c", "#2a7a8a", "#8a2a4a"];
 
 function startGlaeserGame(onWin) {
@@ -28,7 +28,7 @@ function startGlaeserGame(onWin) {
     20,
     Math.min(
       64,
-      Math.floor((window.innerHeight * 0.92) / (GLAESER_ROWS + 1)),
+      Math.floor((window.innerHeight * 0.92 - touchReservedHeight()) / (GLAESER_ROWS + 1)),
       Math.floor((window.innerWidth * 0.95) / GLAESER_COLS)
     )
   );
@@ -38,6 +38,7 @@ function startGlaeserGame(onWin) {
   canvas.id = "glaeser-canvas";
   dialogEl.hidden = true;
   gameEl.appendChild(canvas);
+  const pad = addDpad(gameEl, (e) => onKey(e));
 
   const skipButton = document.createElement("button");
   skipButton.className = "option skip-button";
@@ -78,6 +79,7 @@ function startGlaeserGame(onWin) {
     document.removeEventListener("keydown", onKey);
     canvas.remove();
     skipButton.remove();
+    if (pad) pad.remove();
   }
 
   function onKey(e) {

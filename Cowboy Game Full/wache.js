@@ -21,13 +21,14 @@ function startWacheGame(onWin) {
 
   const cell = Math.max(
     20,
-    Math.min(56, Math.floor((window.innerHeight * 0.92) / WACHE_ROWS), Math.floor((window.innerWidth * 0.95) / WACHE_COLS))
+    Math.min(56, Math.floor((window.innerHeight * 0.92 - touchReservedHeight()) / WACHE_ROWS), Math.floor((window.innerWidth * 0.95) / WACHE_COLS))
   );
   canvas.width = cell * WACHE_COLS;
   canvas.height = cell * WACHE_ROWS;
   canvas.id = "wache-canvas";
   dialogEl.hidden = true;
   gameEl.appendChild(canvas);
+  const pad = addDpad(gameEl, (e) => onKey(e));
 
   const skipButton = document.createElement("button");
   skipButton.className = "option skip-button";
@@ -74,6 +75,7 @@ function startWacheGame(onWin) {
     document.removeEventListener("keydown", onKey);
     canvas.remove();
     skipButton.remove();
+    if (pad) pad.remove();
   }
 
   function onKey(e) {

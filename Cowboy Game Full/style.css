@@ -239,3 +239,155 @@ html, body {
   color: inherit;
   padding: 0;
 }
+
+/* Suchspiel: Bild komplett anzeigen (ohne Zuschnitt), klickbar */
+#suche-overlay {
+  position: absolute;
+  inset: 0;
+  background: #1b1006;
+}
+
+#suche-overlay img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: crosshair;
+}
+
+.suche-hud {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 22px;
+  color: #f3d98a;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-shadow: 0 2px 2px #000;
+  background: rgba(30, 16, 6, 0.85);
+  border: 3px solid #8a6a2a;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.suche-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.suche-miss {
+  color: #d31a0a;
+  font-size: 2.4rem;
+  font-weight: bold;
+  text-shadow: 0 0 4px #000;
+}
+
+.suche-found {
+  width: 90px;
+  height: 90px;
+  border: 5px solid #f3d98a;
+  border-radius: 50%;
+  box-shadow: 0 0 20px 6px rgba(243, 217, 138, 0.8);
+}
+
+/* ---- Mobilgeräte ---- */
+html, body {
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lange Dialoge dürfen auf kleinen Bildschirmen scrollen statt abgeschnitten zu werden */
+#dialog {
+  max-height: 90%;
+  overflow-y: auto;
+}
+
+/* Bildschirm-Pfeiltasten (nur auf Touch-Geräten im DOM) */
+.touch-dpad {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 56px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 6px;
+}
+
+.touch-btn {
+  padding: 0;
+  color: #f3d98a;
+  font-size: 1.5rem;
+  background: linear-gradient(#6b4220, #3e2411);
+  border: 3px solid #1d1d1d;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #b8902f, 0 3px 6px rgba(0, 0, 0, 0.6);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-btn:active {
+  background: linear-gradient(#8a5a2e, #53301a);
+}
+
+.touch-btn.up { grid-area: up; }
+.touch-btn.left { grid-area: left; }
+.touch-btn.down { grid-area: down; }
+.touch-btn.right { grid-area: right; }
+
+#wache-canvas,
+#glaeser-canvas {
+  touch-action: none;
+}
+
+/* Hochformat mit Steuerkreuz: Spielfeld nach oben, damit es nicht unter dem Steuerkreuz liegt */
+@media (orientation: portrait) {
+  #game:has(.touch-dpad) #wache-canvas,
+  #game:has(.touch-dpad) #glaeser-canvas {
+    top: 8px;
+    transform: translateX(-50%);
+  }
+}
+
+/* Duell: ein großer Button pro Spieler links und rechts unten */
+.touch-duell .touch-btn {
+  position: absolute;
+  bottom: 16px;
+  width: 130px;
+  height: 90px;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.touch-duell .murt { left: 16px; }
+.touch-duell .nancy { right: 16px; }
+
+/* Niedrige Bildschirme (Handy quer): Duell-Anzeige verkleinern */
+@media (max-height: 520px) {
+  #duell-overlay {
+    gap: 6px;
+  }
+
+  .duell-light {
+    width: 70px;
+    height: 70px;
+  }
+
+  .duell-counter {
+    font-size: 2.2rem;
+  }
+
+  .duell-message {
+    font-size: 1.2rem;
+  }
+
+  .duell-score {
+    font-size: 1.1rem;
+  }
+}

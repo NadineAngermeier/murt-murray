@@ -22,7 +22,19 @@ const scenes = {
       "Du suchst die ganze Hütte ab. Gestern hattest du ihn noch! Wie jede Nacht " +
       "gehst du mit dem Revolver neben deinem Kissen schlafen. Die Tür steht offen, " +
       "jemand muss ihn gestohlen haben!",
-    options: [{ label: "Weiter", next: "sheriff" }],
+    options: [{ label: "Weiter", next: "suche" }],
+  },
+  suche: {
+    background: "assets/Suchbild.png",
+    text:
+      "Zum Glück hast du deinen zweiten goldenen Revolver besser versteckt. Schnell! " +
+      "Suche ihn in deiner Hütte!",
+    options: [
+      {
+        label: "Starte das Spiel",
+        run: () => startSuchspiel(() => showScene("sheriff")),
+      },
+    ],
   },
   sheriff: {
     background: "assets/LeereHuette.png",

@@ -26,6 +26,7 @@ function startDuellGame(onWin, onLose) {
   hint.className = "duell-hint";
   hint.textContent = "Murt: Taste S  –  Nancy: Taste L";
   overlay.append(light, counter, message, score, hint);
+  addDuelButtons(overlay, (e) => onKey(e)); // wird mit dem Overlay entfernt
   gameEl.appendChild(overlay);
 
   let round, wins, phase, timer;
